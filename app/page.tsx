@@ -1,65 +1,110 @@
+
+/**
+ * @author John Kamiru Mwangi
+ * @date Oct 27 2025
+ * @purpose This app helps me easily track and use online tools for faster navigation and coding.
+ * @content Cheat-sheets for Next.js, React, must-use VS Code extensions, and React Native (Expo).
+ */
+
+import { HyperText } from "@/components/ui/hyper-text";
+import { TypingAnimation } from "@/components/ui/typing-animation";
+
+export function Component() {
+  return (
+    <TypingAnimation
+      words={["Fast typing", "Slow delete"]}
+      typeSpeed={50}
+      deleteSpeed={150}
+      pauseDelay={2000}
+      loop
+    />
+  )
+}
+
+import {
+  LocateIcon,
+  BriefcaseIcon,
+  FacebookIcon,
+  GithubIcon,
+  Linkedin,
+  Instagram,
+  DownloadCloudIcon,
+  ArrowRight,
+} from "lucide-react";
 import Image from "next/image";
 
-export default function Home() {
+function Page() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="min-h-screen bg-linear-to-r from-black via-emerald-900 to-green-800 flex flex-col md:flex-row items-center justify-between px-8 md:px-20 py-16 text-white">
+      
+      {/* Left Section */}
+      <div className="flex flex-col gap-5 max-w-xl">
+        
+        <HyperText>Hi, I'm John Kamiru Mwangi</HyperText>
+        <p className="text-xl font-semibold text-green-300">
+           <TypingAnimation
+      words={["Frontend Software Engineer @ Digisoft Limited", "Full Stack Moonlighter!!"]}
+      typeSpeed={50}
+      deleteSpeed={150}
+      pauseDelay={2000}
+      loop
+    />
+      
+        </p>
+
+        <p className="text-white/80 leading-relaxed">
+          I’m passionate about <span className="text-green-400 font-medium">developing solutions</span> 
+          to real-world problems using modern web technologies.  
+          I specialize in crafting interactive, scalable, and efficient user interfaces 
+          with <span className="text-green-300">React</span>, <span className="text-green-300">Next.js</span>, 
+          and <span className="text-green-300">TypeScript</span>.
+        </p>
+
+        <div className="flex flex-wrap gap-6 text-white/90">
+          <div className="flex items-center gap-2">
+            <LocateIcon size={18} />
+            <span>Nairobi, Kenya</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <BriefcaseIcon size={18} />
+            <span>Available Now</span>
+          </div>
+        </div>
+
+        <div className="flex gap-4 mt-4">
+          <button className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg transition">
+            <ArrowRight />
+            <span>Hire Me</span>
+          </button>
+          <button className="flex items-center gap-2 border border-green-500 hover:bg-green-700 px-5 py-2 rounded-lg transition">
+            <DownloadCloudIcon />
+            <span>Download CV</span>
+          </button>
+        </div>
+
+        <div className="flex items-center gap-4 mt-6">
+          <p className="text-sm uppercase tracking-wider text-white/70">Follow Me</p>
+          <div className="flex gap-4 text-green-300">
+            <FacebookIcon className="hover:text-white cursor-pointer" />
+            <GithubIcon className="hover:text-white cursor-pointer" />
+            <Linkedin className="hover:text-white cursor-pointer" />
+            <Instagram className="hover:text-white cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      {/* Right Section (Image) */}
+      <div className="mt-10 md:mt-0">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80"
+          alt="John Kamiru coding"
+          width={400}
+          height={400}
+          className="rounded-2xl shadow-2xl border border-white/10 object-cover"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
   );
 }
+
+export default Page;
